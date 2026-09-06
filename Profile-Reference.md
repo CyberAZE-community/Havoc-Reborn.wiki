@@ -28,7 +28,7 @@ Operators {                        # → profile.OperatorsBlock
     }
 }
 
-Demon {                            # → profile.Demon (see notes below — most fields are DEAD)
+Demon {                            # → profile.Demon (see notes below; most fields are DEAD)
     Sleep              = 2         # DEAD: parsed but never consumed; per-payload from client only
     Jitter             = 15        # DEAD: parsed but never consumed
     IndirectSyscall    = true      # DEAD: parsed but never consumed
@@ -69,7 +69,7 @@ Listeners {                        # → profile.Listeners
         HostRotation = "round-robin"               # or "random"
         PortBind     = 443
         PortConn     = 443                         # optional; port the agent connects to
-        Method       = "POST"                      # optional; only POST builds — GET is rejected at build time
+        Method       = "POST"                      # optional; only POST builds; GET is rejected at build time
         UserAgent    = "Mozilla/5.0 (...)"         # optional
         Headers      = ["Content-type: */*"]       # optional; requests must match
         Uris         = ["/index.php"]              # optional
@@ -108,7 +108,7 @@ Listeners {                        # → profile.Listeners
     }
 }
 
-Service {                            # → profile.ServiceConfig — REQUIRED for third-party agents
+Service {                            # → profile.ServiceConfig (REQUIRED for third-party agents)
     Endpoint = "service-endpoint"    # wss://<Teamserver.Host>:<Port>/service-endpoint
     Password = "service-password"
 }

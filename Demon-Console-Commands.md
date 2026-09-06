@@ -7,8 +7,8 @@ The built-in command set available in a Demon agent console, from `client/src/Ha
 | `help` | show command help |
 | `sleep <seconds> [jitter%]` | set sleep delay / jitter |
 | `checkin` | force a check-in with metadata |
-| `exit thread` / `exit process` | kill the agent (thread-level or process-level; bare `exit` is rejected — an argument is required) |
-| `interactive` | put the agent into interactive mode (`sleep 0;0`) — also overrides working hours |
+| `exit thread` / `exit process` | kill the agent (thread-level or process-level; bare `exit` is rejected; an argument is required) |
+| `interactive` | put the agent into interactive mode (`sleep 0;0`); also overrides working hours |
 | `job list` / `job suspend <id>` / `job resume <id>` / `job kill <id>` | manage running jobs |
 | `task list` / `task clear` | manage queued tasks |
 | `proc list` / `proc kill <pid>` / `proc modules <pid>` / `proc grep <pid> <pattern>` / `proc memory <pid> <protection>` | process operations (`proc memory` takes a numeric protection argument) |
@@ -33,14 +33,14 @@ The built-in command set available in a Demon agent console, from `client/src/Ha
 | `token getuid` / `token list` / `token find` / `token steal <pid>` / `token impersonate <id>` / `token make <domain\user> <pass>` / `token privs-list` / `token privs-get` / `token revert` / `token remove <id>` / `token clear` | token vault |
 | `net domain` / `net logons <host>` / `net sessions <host>` / `net computers` / `net dclist` / `net share <host>` / `net localgroup <host> <group>` / `net group` / `net users` | network/domain recon |
 | `config implant.verbose <true\|false>` | toggle verbose output |
-| `config implant.sleep-mask <true\|false>` | toggle sleep mask — ⚠️ the client sends config sub-command 1, but the implant's `CommandConfig()` has **no case for it** (`Command.c:1963-2179`), so this currently has no effect; set sleep-mask via the Payload dialog instead |
+| `config implant.sleep-mask <true\|false>` | toggle sleep mask; ⚠️ the client sends config sub-command 1, but the implant's `CommandConfig()` has **no case for it** (`Command.c:1963-2179`), so this currently has no effect; set sleep-mask via the Payload dialog instead |
 | `config implant.sleep-obf <true\|false>` | enable/disable sleep obfuscation |
 | `config implant.sleep-obf.start-addr <addr>` | sleep obfuscation start address |
-| `config implant.sleep-obf.technique <tech>` | ⚠️ **not implemented client-side** — prints "Not implemented" (`ConsoleInput.cc:1940-1946`); use the Payload dialog's `Sleep Technique` instead |
+| `config implant.sleep-obf.technique <tech>` | ⚠️ **not implemented client-side**; prints "Not implemented" (`ConsoleInput.cc:1940-1946`); use the Payload dialog's `Sleep Technique` instead |
 | `config implant.coffee.veh <true\|false>` / `config implant.coffee.threaded <true\|false>` | BOF execution options |
-| `config memory.alloc <n>` / `config memory.execute <n>` | memory API choice as a **numeric** value (client validates `is_number`), e.g. `1` = Win32, `2` = syscall — not `win32\|syscall` strings |
+| `config memory.alloc <n>` / `config memory.execute <n>` | memory API choice as a **numeric** value (client validates `is_number`), e.g. `1` = Win32, `2` = syscall, not `win32\|syscall` strings |
 | `config inject.technique <tech>` | ⚠️ commented out client-side (TODO in `ConsoleInput.cc:1988-2000`); the implant config value 150 is unreachable from the console |
-| `config inject.spoofaddr <addr>` | ⚠️ **not implemented client-side** — prints "Not implemented" (`ConsoleInput.cc:2004-2009`) |
+| `config inject.spoofaddr <addr>` | ⚠️ **not implemented client-side**; prints "Not implemented" (`ConsoleInput.cc:2004-2009`) |
 | `config inject.spawn64 <path>` / `config inject.spawn32 <path>` | sacrificial process paths for spawn-and-inject |
 | `config killdate <date>` / `config workinghours <mask>` | runtime limits (see below) |
 | `pivot list` / `pivot connect <pipe>` / `pivot disconnect <id>` | SMB pivot chaining (see [[Tunneling]]) |

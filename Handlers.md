@@ -31,10 +31,10 @@ The Demon side is a special case of this architecture with the controller logic 
 
 | Type | Constant | File | Socket on teamserver? |
 |---|---|---|---|
-| HTTP/S | `LISTENER_HTTP 1` | `http.go` | Yes — gin engine on `HostBind:PortBind` (POST = agent traffic, GET = fake 404) |
-| SMB pivot | `LISTENER_PIVOT_SMB 2` | `smb.go` | No — named-pipe channel relayed through a parent agent (Demon-only) |
+| HTTP/S | `LISTENER_HTTP 1` | `http.go` | Yes, gin engine on `HostBind:PortBind` (POST = agent traffic, GET = fake 404) |
+| SMB pivot | `LISTENER_PIVOT_SMB 2` | `smb.go` | No, named-pipe channel relayed through a parent agent (Demon-only) |
 | External | `LISTENER_EXTERNAL 3` | `external.go` | `POST /<Endpoint>` on the teamserver's gin engine, validation-free |
-| Service | `LISTENER_SERVICE 4` | — | Registered dynamically by controllers over the Service API (`ListenerAddExC2`) |
+| Service | `LISTENER_SERVICE 4` | n/a | Registered dynamically by controllers over the Service API (`ListenerAddExC2`) |
 
 Per-listener options and validation details are in [[Listeners]]; profile fields in [[Profile Reference]].
 

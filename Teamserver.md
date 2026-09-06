@@ -70,7 +70,7 @@ type Client struct {
 | `common` | Subpackages: `builder` (Demon payload builds via MinGW), `certs` (RSA cert generation), `crypt`, `packer` (binary writer), `parser` (binary reader incl. `DecryptBuffer`). |
 | `db` | SQLite persistence (`TS_Listeners`, `TS_Agents`, `TS_Links`). |
 | `events` | Constructors for all client-bound events (`events.Demons.*`, `events.Listener.*`, `events.Service.*`, `events.Gate.*`, ...). |
-| `handlers` | Listener implementations: `HTTP` (`http.go`), `SMB` (`smb.go`), `External` (`external.go`), and the shared agent-request parser `parseAgentRequest` (`handlers.go`) — the two-side split between the Demon handler (`0xDEADBEEF`) and third-party agent handlers. See [[Handlers]]. |
+| `handlers` | Listener implementations: `HTTP` (`http.go`), `SMB` (`smb.go`), `External` (`external.go`), and the shared agent-request parser `parseAgentRequest` (`handlers.go`): the two-side split between the Demon handler (`0xDEADBEEF`) and third-party agent handlers. See [[Handlers]]. |
 | `logger` | Stdout/stderr logger (`logger.LoggerInstance`). |
 | `logr` | On-disk loot/session logging (`logr.LogrInstance`, `DemonAddDownloadedFile`). |
 | `packager` | Operator-client JSON envelope and all event type constants. |

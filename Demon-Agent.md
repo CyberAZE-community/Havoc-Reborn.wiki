@@ -59,16 +59,16 @@ Top-level command IDs (`include/core/Command.h`):
 | 94 | `BEACON_OUTPUT` | Cobalt-Strike-compatible BOF output callback (`Command.h:35`, `commands.go:61`) |
 | 99 | `DEMON_INITIALIZE` | registration / key exchange |
 | 100 | `DEMON_COMMAND_CHECKIN` | check-in with metadata |
-| 0x1010 | `DEMON_COMMAND_PROC` | process ops (modules 2, grep 3, create 4, memory 6, kill 7; sub-command **5 is parsed by the teamserver** with a "TODO: is this used?" — `teamserver/pkg/agent/demons.go:605-618` — but not implemented in the implant) |
+| 0x1010 | `DEMON_COMMAND_PROC` | process ops (modules 2, grep 3, create 4, memory 6, kill 7; sub-command **5 is parsed by the teamserver** with a "TODO: is this used?" comment (`teamserver/pkg/agent/demons.go:605-618`) but not implemented in the implant) |
 | 0x2001 | `DEMON_COMMAND_ASSEMBLY_INLINE_EXECUTE` | inline .NET |
 | 0x2003 | `DEMON_COMMAND_ASSEMBLY_VERSIONS` | list CLR versions |
 | 2100 | `DEMON_COMMAND_NET` | domain recon (domain 1, logons 2, sessions 3, computer 4, dclist 5, share 6, localgroup 7, group 8, user 9) |
-| 2500 | `DEMON_COMMAND_CONFIG` | runtime config (show-all 0; verbose 4, sleep-obf start-addr 3, sleep-technique 5, coffee-threaded 6, coffee-veh 7; alloc 101, execute 102; inj-technique 150, inj-spoofaddr 151, spawn64 152, spawn32 153, killdate 154, workinghours 155). Note: `DEMON_CONFIG_IMPLANT_SLEEPMASK = 1` is defined (`Command.h:58`) but has **no case** in the implant's `CommandConfig()` switch (`Command.c:1963-2179`) and no teamserver constant — dead; the console's `config implant.sleep-mask` command does not reach the implant |
+| 2500 | `DEMON_COMMAND_CONFIG` | runtime config (show-all 0; verbose 4, sleep-obf start-addr 3, sleep-technique 5, coffee-threaded 6, coffee-veh 7; alloc 101, execute 102; inj-technique 150, inj-spoofaddr 151, spawn64 152, spawn32 153, killdate 154, workinghours 155). Note: `DEMON_CONFIG_IMPLANT_SLEEPMASK = 1` is defined (`Command.h:58`) but has **no case** in the implant's `CommandConfig()` switch (`Command.c:1963-2179`) and no teamserver constant; dead, the console's `config implant.sleep-mask` command does not reach the implant |
 | 2510 | `DEMON_COMMAND_SCREENSHOT` | screenshot |
 | 2520 | `DEMON_COMMAND_PIVOT` | SMB pivot (list 1, connect 10, disconnect 11, command 12) |
 | 2530 | `DEMON_COMMAND_TRANSFER` | transfer mgmt (list 0, stop 1, resume 2, remove 3) |
 | 2540 | `DEMON_COMMAND_SOCKET` | SOCKS5 (add 5, list 6, remove 7, clear 8) / rportfwd (add 0, addlcl 1, list 2, clear 3, remove 4); socket ops open 0x10, read 0x11, write 0x12, close 0x13, connect 0x14 |
-| 2550 | `DEMON_COMMAND_KERBEROS` | kerberos — sub-commands (`include/core/Kerberos.h:7-10`): `KERBEROS_COMMAND_LUID 0x0` (current logon session LUID), `KLIST 0x1` (list tickets, optional `/all`), `PURGE 0x2` (purge tickets), `PTT 0x3` (pass-the-ticket; optional `/luid <id>`). Implant switch at `Command.c:3224+`; teamserver handler at `demons.go:2323` |
+| 2550 | `DEMON_COMMAND_KERBEROS` | kerberos sub-commands (`include/core/Kerberos.h:7-10`): `KERBEROS_COMMAND_LUID 0x0` (current logon session LUID), `KLIST 0x1` (list tickets, optional `/all`), `PURGE 0x2` (purge tickets), `PTT 0x3` (pass-the-ticket; optional `/luid <id>`). Implant switch at `Command.c:3224+`; teamserver handler at `demons.go:2323` |
 | 2560 | `DEMON_COMMAND_MEM_FILE` | in-memory file store |
 | 2570 | `DEMON_PACKAGE_DROPPED` | oversized package notice |
 

@@ -1,4 +1,4 @@
-# Client–Teamserver Protocol
+# Client-Teamserver Protocol
 
 Transport: **JSON sent as binary WebSocket messages** over WSS to `wss://<host>:<port>/havoc/`.
 
@@ -27,7 +27,7 @@ Client side: `client/src/Havoc/Packager.cc`.
 | `Credentials` | `0x3` | `Add=0x1`, `Edit=0x2`, `Remove=0x3` |
 | `Chat` | `0x4` | `NewMessage=0x1`, `NewListener=0x2`, `NewSession=0x3`, `NewUser=0x4`, `UserDisconnected=0x5` |
 | `Gate` | `0x5` | `Staged=0x1`, `Stageless=0x2`, `MSOffice=0x3` |
-| `Module` | `0x6` | server-side only (`pkg/packager/types.go:181-186`): `Add=0x1`, `Remove=0x2` — not dispatched; no client-side namespace exists |
+| `Module` | `0x6` | server-side only (`pkg/packager/types.go:181-186`): `Add=0x1`, `Remove=0x2`; not dispatched; no client-side namespace exists |
 | `Session` | `0x7` | `NewSession=0x1`, `Remove=0x2`, `Input/SendCommand=0x3`, `Output/ReceiveCommand=0x4`, `MarkAsDead/MarkAs=0x5` |
 | `Service` | `0x9` | `RegisterAgent=0x1`, `RegisterListener=0x2` |
 | `Teamserver` | `0x10` | `Log/Logger=0x1`, `Profile=0x2` |

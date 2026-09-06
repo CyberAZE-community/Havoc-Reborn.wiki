@@ -1,4 +1,4 @@
-# Havoc Framework — Developer Documentation
+# Havoc Framework developer documentation
 
 Welcome to the wiki of the [community fork of Havoc](https://github.com/CyberAZE-community/Havoc). Havoc is a post-exploitation command and control framework: a Go **teamserver** that runs listeners and builds payloads, a Qt **client** for operators (multiplayer, scriptable in Python), and **Demon**, a Windows implant written in C/ASM. The upstream [HavocFramework/Havoc](https://github.com/HavocFramework/Havoc) project is no longer actively maintained; this fork continues development while staying protocol-compatible with upstream 0.7 ("Bites The Dust").
 

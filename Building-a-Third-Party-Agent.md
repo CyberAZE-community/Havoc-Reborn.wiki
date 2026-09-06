@@ -82,11 +82,11 @@ Response: `{"Head":{"Type":"Register"},"Body":{"Success":true}}` (compared as he
 Your implant POSTs to any listener:
 
 ```
-[ Size       ] 4 bytes big-endian   (informational only — the teamserver does not validate it
+[ Size       ] 4 bytes big-endian   (informational only; the teamserver does not validate it
                                       against the body; it is echoed back in AgentHeader.Size)
 [ MagicValue ] 4 bytes big-endian   (your registered magic)
 [ AgentID    ] 4 bytes big-endian   (your session id)
-[ Data ...   ] arbitrary bytes — delivered to you as base64 (minimum 4 bytes: requests with
+[ Data ...   ] arbitrary bytes, delivered to you as base64 (minimum 4 bytes: requests with
                                       fewer than 4 body bytes are rejected outright, handlers.go:36-38)
 ```
 

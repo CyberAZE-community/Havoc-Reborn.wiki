@@ -65,11 +65,11 @@ Broadcast to operator clients as `Service/AgentRegister` (packager type `0x9`, s
 
 ## Agent messages (`Head.Type = "Agent"`)
 
-### `AgentRegister` (client → server) — create a session
+### `AgentRegister` (client → server): create a session
 
 `Body`: `Type`, `AgentHeader{ Size (dec string), MagicValue (hex string), AgentID (hex string) }`, `RegisterInfo` (map; see [[Building a Third-Party Agent]] for keys). Handled by `agent.RegisterInfoToInstance`. A **duplicate** `AgentRegister` (same NameID owned by another connection, or already in ServerAgents) now receives an explicit failure: `Body.Register = {"Success": false, "Error": "agent with this AgentID is already registered"}` (`service.go:592-609`).
 
-### `AgentTask` — tasking, both directions
+### `AgentTask`: tasking, both directions
 
 - server → client: operator ran a command.
   ```json
@@ -82,7 +82,7 @@ Broadcast to operator clients as `Service/AgentRegister` (packager type `0x9`, s
 - client → server `Task: "Add"`: queue a raw job. `Body.Agent.NameID`, `Body.Command` = base64 job payload → added to the session's job queue.
 - client → server `Task: "Get"`: poll the queue. `Body.Agent.NameID`; teamserver rewrites the message with `Body.TasksQueue` = base64 of concatenated queued job payloads. (Stale-guard: a `Task: "Get"` that itself contains a `TasksQueue` key is a no-op, `service.go:461`.)
 
-### `AgentResponse` — implant traffic proxy (both directions)
+### `AgentResponse`: implant traffic proxy (both directions)
 
 - server → client: raw implant bytes arrived at a listener for your magic value. **Blocks** until you reply, with a **5-minute `responseTimeout`** (`pkg/service/agent.go:16`, `146-158`); after that the request fails and returns nil, and nothing is written to the implant.
   ```json
@@ -96,26 +96,26 @@ Broadcast to operator clients as `Service/AgentRegister` (packager type `0x9`, s
 - client → server: answer with matching `RandID`; `Body.Response` (base64) is written verbatim to the implant's HTTP connection.
   Routed via `ClientService.Responses map[string]chan []byte`.
 
-### `AgentOutput` (client → server) — console output
+### `AgentOutput` (client → server): console output
 
 `Body.AgentID` (string), `Body.Callback` (map). Broadcast to clients as DemonOutput with command `0x80` (`HAVOC_CONSOLE_MESSAGE`). If `Callback.MiscType == "download"`, `Callback.FileName` + base64 `Callback.Content` are saved to loot (`logr.DemonAddDownloadedFile`) and the callback rewritten with `MiscData`/`MiscData2`.
 
-### `AgentBuild` — payload builds (both directions)
+### `AgentBuild`: payload builds (both directions)
 
 - server → client (`AgentService.SendAgentBuildRequest`): `Body = { "ClientID", "Type": "AgentBuild", "Config": {...}, "Options": { "Listener", "Arch", "Format" } }`.
 - client → server: `Body.ClientID`, `Body.Message` = `{"FileName": "...", "Payload": "<base64>"}` (→ `events.Gate.SendStageless`) or `{"Type": "...", "Message": "..."}` (→ console message to that client).
 
 ## Listener messages (`Head.Type = "Listener"`)
 
-### `ListenerAdd` (client → server) — register a listener type
+### `ListenerAdd` (client → server): register a listener type
 
 `Body.Listener = { "Name": "...", "Agent": "<agent name>", "Items": [ { ...UI form fields... } ] }`. **All three keys are required**: a missing `Name`/`Agent`/`Items` (or a missing `Body.Listener` entirely) is silently ignored (`service.go:817-866`). Valid ones are shown in the client listener dialog (broadcast as `Service/RegisterListener`, packager `0x9`/`0x2`).
 
-### `ListenerStart` (client → server) — publish a running listener
+### `ListenerStart` (client → server): publish a running listener
 
 `Body.Listener` must contain `Name`, `Protocol`, `Host`, `PortBind`, `Error`, `Status`, `Info`. Published as a normal `Listener/Add` event.
 
-### `ListenerAddExC2` (client → server) — spawn an ExternalC2 endpoint
+### `ListenerAddExC2` (client → server): spawn an ExternalC2 endpoint
 
 Request: `Head.RequestID`, `Body.Name`, `Body.Endpoint`. The teamserver creates a `handlers.External` listener (POST `/<Endpoint>` → `parseAgentRequest`) and replies with the same `RequestID`:
 
@@ -125,7 +125,7 @@ Request: `Head.RequestID`, `Body.Name`, `Body.Endpoint`. The teamserver creates 
             "ExC2": { "Success": true, "Error": "", "Name": "..." } } }
 ```
 
-### `ListenerTransmit` (client → server) — deliver a response for a pending listener request
+### `ListenerTransmit` (client → server): deliver a response for a pending listener request
 
 `Body.RequestID`, `Body.Request` (base64) → resolved through the pending-response channel for that `RequestID`.
 
