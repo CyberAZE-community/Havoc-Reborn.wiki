@@ -70,8 +70,7 @@ All files created during interaction with the teamserver are stored in the `data
 ## Known build issues
 
 - **`fatal error: Python.h: No such file or directory`** when building the client → install the Python development headers (`python3-dev` on Debian/Ubuntu). Any recent Python 3 works.
-- **`incomplete type 'QTime' used in nested name specifier`** → wrong Qt version; make sure the Qt5 (not Qt6) dev packages are installed. See [upstream issue #95](https://github.com/HavocFramework/Havoc/issues/95).
-- **Implant compile failures** ([upstream issue #105](https://github.com/HavocFramework/Havoc/issues/105)) → usually a missing or broken MinGW toolchain. Verify `mingw-w64` and `nasm` are installed and that the compiler paths in the `Teamserver.Build` section of your profile are correct.
+- **Implant/payload compilation fails at runtime** → usually a missing or broken MinGW toolchain. Verify `mingw-w64` and `nasm` are installed and that the compiler paths in the `Teamserver.Build` section of your profile are correct.
 - **CMake fails to find `nlohmann/json.hpp`** → the git submodules aren't checked out; run `git submodule update --init --recursive` (done automatically by `make client-build`).
 
 A Docker build for the teamserver is also available:
